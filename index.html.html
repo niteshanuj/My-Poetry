@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>तिम्रो नाम — Nepali Poems</title>
+  <meta name="description" content="A simple, responsive website for a Nepali poet. UTF-8, uses Noto Devanagari fonts.">
+  <!-- Google Fonts for Devanagari -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700&family=Noto+Sans+Devanagari:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff; --fg:#111; --muted:#555; --accent:#9b4dca;
+      --max-w:1000px;
+      font-family: 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    [data-theme="dark"]{ --bg:#0f0f12; --fg:#eaeaea; --muted:#9aa0a6; --accent:#b58ae6 }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.6}
+    .container{max-width:var(--max-w);margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#ffb3d0);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    h1{margin:0;font-size:1.4rem}
+    .tag{color:var(--muted);font-size:0.95rem}
+    nav a{margin-left:14px;color:var(--muted);text-decoration:none}
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:26px 0}
+    .intro{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(155,77,202,0.06),transparent)}
+    .intro p{margin:8px 0;font-size:1.05rem}
+    .poems{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
+    article.card{background:transparent;border-radius:10px;padding:18px;border:1px solid rgba(0,0,0,0.06)}
+    [data-theme="dark"] article.card{border-color:rgba(255,255,255,0.04)}
+    article h2{margin:0 0 8px;font-size:1.05rem}
+    article .meta{color:var(--muted);font-size:0.85rem;margin-bottom:12px}
+    article p.poem{white-space:pre-wrap;font-family:'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;margin:0}
+    footer{padding:28px 0;color:var(--muted);font-size:0.95rem}
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{padding:8px 12px;border-radius:8px;border:0;background:var(--accent);color:white;cursor:pointer;font-weight:600}
+    .small{padding:6px 8px;font-size:0.9rem}
+    @media(min-width:900px){.hero{grid-template-columns:1fr 320px}}
+    .sidebar{padding:18px;border-radius:12px;border:1px solid rgba(0,0,0,0.06)}
+    [data-theme="dark"] .sidebar{border-color:rgba(255,255,255,0.04)}
+    .search{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+    label{font-size:0.9rem;color:var(--muted)}
+    .contact a{color:var(--accent);text-decoration:none}
+  </style>
+</head>
+<body data-theme="light">
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">त</div>
+        <div>
+          <h1>तिम्रो नाम</h1>
+          <div class="tag">Nepali poet • Writer</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn small" id="toggleTheme">Dark</button>
+        <nav aria-label="Main navigation">
+          <a href="#poems">Poems</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="intro">
+          <h2>नयाँ कविता र लेखहरू</h2>
+          <p>यो वेबसाइटले तपाइँको नेपाली कविताहरू र लेखहरू आकर्षक र सरल तरिकाले प्रदर्शन गर्छ। नयाँ कविता थप्न तलको <code>&lt;article&gt;</code> ब्लकहरूलाई एडिट गर्नुहोस्।</p>
+        </div>
+
+        <div id="poems" class="poems" aria-live="polite">
+          <!-- Example poem 1 -->
+          <article class="card">
+            <h2>कविता शीर्षक — १</h2>
+            <div class="meta">October 10, 2025 • कविता</div>
+            <p class="poem">पहिलो दुई लाइन
+दोस्रो दुई लाइन
+यहाँ तपाइँको कविता राख्नुहोस्।</p>
+          </article>
+
+          <!-- Example poem 2 -->
+          <article class="card">
+            <h2>कविता शीर्षक — २</h2>
+            <div class="meta">September 3, 2025 • कविता</div>
+            <p class="poem">फेरि एक कविता
+पङ्क्तिहरू यहाँ
+नेपाली अक्षर हरु ठीक देखिनु पर्छ।</p>
+          </article>
+
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div>
+          <label for="q">Search poems</label>
+          <input id="q" class="search" placeholder="कविता खोज्नुहोस् (नाम वा शब्द)" aria-label="Search poems">
+        </div>
+        <div style="height:12px"></div>
+        <div>
+          <h3>About</h3>
+          <p id="about">तपाइँको छोटो परिचय: कवि, लेखक, र सम्पर्क जानकारी।</p>
+        </div>
+        <div style="height:12px"></div>
+        <div class="contact">
+          <h3>Contact</h3>
+          <p>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+          <p id="contact">Twitter / Instagram links (optional)</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> तिम्रो नाम — All rights reserved.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle (persists in localStorage)
+    const btn = document.getElementById('toggleTheme');
+    const body = document.body;
+    const saved = localStorage.getItem('theme');
+    if(saved) body.setAttribute('data-theme', saved);
+    btn.addEventListener('click', ()=>{
+      const cur = body.getAttribute('data-theme') || 'light';
+      const next = cur === 'light' ? 'dark' : 'light';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      btn.textContent = next === 'light' ? 'Dark' : 'Light';
+    });
+
+    // Simple search: filters article cards by inner text
+    const q = document.getElementById('q');
+    q.addEventListener('input', ()=>{
+      const val = q.value.trim().toLowerCase();
+      document.querySelectorAll('.poems article').forEach(a=>{
+        const text = a.innerText.toLowerCase();
+        a.style.display = text.includes(val) ? '' : 'none';
+      });
+    });
+
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Accessibility: focus outline for keyboard users
+    document.body.addEventListener('keydown', (e)=>{
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
